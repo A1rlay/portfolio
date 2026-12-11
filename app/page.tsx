@@ -238,7 +238,7 @@ export default function Home() {
               Get in <span className="text-red">touch</span>
             </p>
             <p className="mx-auto mt-4 max-w-xl leading-8 text-muted">
-              Have a role, a project, or a flaky test suite that needs taming?
+              Have a role, a platform to build, or a pipeline that needs taming?
               My inbox is always open.
             </p>
             <a

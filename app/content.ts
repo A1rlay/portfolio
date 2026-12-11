@@ -13,7 +13,7 @@ export const IDENTITY = {
   name: "Abdel Perez",
   /** Full title, exactly as it reads on the CV. */
   role: "DevOps / Platform Engineer | AWS · Terraform · CI/CD",
-  /** The same title split so the hero + OG card can colour it. */
+  /** The same title split so the OG card can colour it. */
   roleParts: {
     lead: "DevOps / Platform Engineer",
     yellow: "AWS",
@@ -70,12 +70,12 @@ export const TERMINAL = {
   checks: [
     {
       label: "identity",
-      value: "DevOps / Platform Engineer | AWS · Terraform · CI/CD",
+      value: IDENTITY.role,
       accent: "yellow",
     },
     {
       label: "current",
-      value: "FundMiner · SDET · Aug 2025 → present",
+      value: "FundMiner · SDET · since Aug 2025",
       accent: "orange",
     },
     {
@@ -89,8 +89,8 @@ export const TERMINAL = {
       accent: "cyan",
     },
     {
-      label: "observability",
-      value: "Sentry · CloudWatch alarms · alerting to Teams",
+      label: "alerting",
+      value: "Sentry · CloudWatch alarms · routed to Teams",
       accent: "purple",
     },
     {
@@ -149,12 +149,12 @@ export const EXPERIENCE: Job[] = [
   {
     role: "SDET",
     company: "FundMiner",
-    period: "Aug 2025 → Present",
+    period: "Aug 2025 - Present",
     location: "Remote",
     accent: "yellow",
     current: true,
     stats: [
-      { value: "46% → 13%", label: "release-gate unit failures after the Fargate test platform" },
+      { value: "46% to 13%", label: "release-gate unit failures after the Fargate test platform" },
       { value: "~160", label: "security tickets led across 7 engineers" },
     ],
     points: [
@@ -168,7 +168,7 @@ export const EXPERIENCE: Job[] = [
   {
     role: "AI Engineer",
     company: "Inode Technology",
-    period: "Jul 2025 → Aug 2025",
+    period: "Jul 2025 - Aug 2025",
     location: "Ciudad Juárez, MX",
     accent: "red",
     points: [
@@ -178,7 +178,7 @@ export const EXPERIENCE: Job[] = [
   {
     role: "Software Programmer",
     company: "Presidencia Municipal",
-    period: "Mar 2025 → Jul 2025",
+    period: "Mar 2025 - Jul 2025",
     location: "Ciudad Juárez, MX",
     accent: "orange",
     points: [
