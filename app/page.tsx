@@ -82,9 +82,9 @@ export default function Home() {
           <div className="order-1 max-w-3xl sm:order-2">
             <h1 className="text-4xl font-bold leading-tight tracking-tight text-fg sm:text-6xl">
               Hi, I’m Abdel.
-              <br />I make software{" "}
-              <span className="text-yellow">reliable</span> and{" "}
-              <span className="text-red">well-tested</span>.
+              <br />I build cloud platforms that are{" "}
+              <span className="text-yellow">automated</span> and{" "}
+              <span className="text-red">secure</span>.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-muted">
               {HERO.intro}
@@ -123,23 +123,21 @@ export default function Home() {
               <p>
                 I’m most at home where{" "}
                 <span className="text-fg">development</span> meets{" "}
-                <span className="text-fg">operations</span> — owning test
-                automation, CI/CD and cloud infrastructure on a production
-                multi-tenant SaaS, and following a production failure from root
-                cause to a shipped fix.
+                <span className="text-fg">operations</span>: building AWS
+                infrastructure and CI/CD in Terraform, owning the alerting that
+                tells us when production breaks, and hardening everything in
+                between.
               </p>
               <p>
-                At <span className="text-yellow">FundMiner</span> I built an
-                internal test-reporting and coverage dashboard from scratch
-                that’s now used daily across the engineering org, rebuilt
-                the <span className="text-fg">GitHub Actions</span> pipelines,
-                containerized the whole test suite in{" "}
-                <span className="text-fg">Docker</span>, and moved production
-                infrastructure into{" "}
-                <span className="text-fg">Terraform</span>. In six months there
-                I merged <span className="text-red">109 pull requests</span> and
-                shipped the majority of all company-wide test and CI breakage
-                fixes by commit volume.
+                At <span className="text-yellow">FundMiner</span> I designed a
+                serverless test platform on{" "}
+                <span className="text-fg">ECS Fargate</span>, SQS and Lambda,
+                fully in <span className="text-fg">Terraform</span> with OIDC,
+                that tests every PR and runs the full ~52k-test suite on every
+                staging push. Release-gate failures dropped from{" "}
+                <span className="text-red">46% to 13%</span>. I also own the
+                production alerting pipeline and led a company-wide security
+                hardening initiative across 7 engineers.
               </p>
               <p>
                 If something can be automated, tested, or monitored, I’d

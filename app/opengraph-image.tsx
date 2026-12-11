@@ -113,7 +113,7 @@ export default function Image() {
               <span style={{ color: COMMENT }}>&nbsp;·&nbsp;</span>
               <span style={{ color: RED }}>{IDENTITY.roleParts.red}</span>
               <span style={{ color: COMMENT }}>&nbsp;·&nbsp;</span>
-              <span style={{ color: FG }}>Cloud Infrastructure</span>
+              <span style={{ color: FG }}>{IDENTITY.roleParts.tail}</span>
             </div>
 
             {/* passing "build bar" — decorative, matches the site hero */}

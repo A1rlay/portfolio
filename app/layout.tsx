@@ -21,10 +21,10 @@ const geistMono = Geist_Mono({
 const TITLE = `${IDENTITY.name} · ${IDENTITY.role}`;
 
 const DESCRIPTION =
-  "Abdel Perez is a software engineer working across test automation, CI/CD and AWS cloud infrastructure on a production multi-tenant SaaS — Playwright and Vitest suites, GitHub Actions pipelines, Docker, Terraform, and production reliability work.";
+  "Abdel Perez is a DevOps / Platform Engineer who builds and runs AWS infrastructure and CI/CD for a multi-tenant B2B SaaS: ECS Fargate, SQS and Lambda, fully in Terraform with OIDC, plus production alerting and security hardening.";
 
 const SHORT_DESCRIPTION =
-  "Software engineer across test automation, CI/CD and AWS cloud infrastructure. Playwright · Vitest · GitHub Actions · Docker · Terraform.";
+  "DevOps / Platform Engineer. AWS · Terraform · CI/CD · GitHub Actions · ECS Fargate · Lambda · Sentry.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(IDENTITY.siteUrl),
@@ -32,17 +32,16 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   keywords: [
     "Abdel Perez",
-    "Software Engineer",
-    "Test Automation",
-    "CI/CD",
-    "Cloud Infrastructure",
-    "Playwright",
-    "Vitest",
-    "GitHub Actions",
-    "Docker",
+    "DevOps Engineer",
+    "Platform Engineer",
+    "AWS",
     "Terraform",
+    "CI/CD",
+    "GitHub Actions",
+    "ECS Fargate",
     "AWS Lambda",
-    "QA Automation",
+    "Docker",
+    "Sentry",
     "Portfolio",
   ],
   authors: [{ name: IDENTITY.name }],

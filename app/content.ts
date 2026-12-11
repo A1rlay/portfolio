@@ -12,16 +12,16 @@
 export const IDENTITY = {
   name: "Abdel Perez",
   /** Full title, exactly as it reads on the CV. */
-  role: "Software Engineer — Test Automation, CI/CD & Cloud Infrastructure",
+  role: "DevOps / Platform Engineer | AWS · Terraform · CI/CD",
   /** The same title split so the hero + OG card can colour it. */
   roleParts: {
-    lead: "Software Engineer",
-    yellow: "Test Automation",
-    red: "CI/CD",
-    tail: "& Cloud Infrastructure",
+    lead: "DevOps / Platform Engineer",
+    yellow: "AWS",
+    red: "Terraform",
+    tail: "CI/CD",
   },
-  tagline: "Test automation · CI/CD · Cloud infrastructure",
-  location: "Remote — Mexico (GMT-6 / US Central)",
+  tagline: "AWS · Terraform · CI/CD",
+  location: "Mexico (Remote, CST)",
   siteUrl: "https://abdel-perez.vercel.app",
   /** Deliberately NO phone number: it is on the CV, not on the public page. */
   email: "a1rlay@outlook.com",
@@ -70,28 +70,27 @@ export const TERMINAL = {
   checks: [
     {
       label: "identity",
-      value:
-        "Software Engineer — Test Automation, CI/CD & Cloud Infrastructure",
+      value: "DevOps / Platform Engineer | AWS · Terraform · CI/CD",
       accent: "yellow",
     },
     {
       label: "current",
-      value: "FundMiner · Test & CI Infrastructure · Aug 2025 → present",
+      value: "FundMiner · SDET · Aug 2025 → present",
       accent: "orange",
     },
     {
-      label: "testing",
-      value: "Playwright · Vitest · flaky-test stabilization",
+      label: "platform",
+      value: "ECS Fargate · SQS · Lambda · all in Terraform",
       accent: "green",
     },
     {
       label: "pipelines",
-      value: "GitHub Actions · Docker · coverage-baseline gating",
+      value: "GitHub Actions · OIDC · sharding · test selection",
       accent: "cyan",
     },
     {
-      label: "cloud",
-      value: "AWS Lambda · S3 · Terraform · infrastructure as code",
+      label: "observability",
+      value: "Sentry · CloudWatch alarms · alerting to Teams",
       accent: "purple",
     },
     {
@@ -112,21 +111,21 @@ export const TERMINAL_SUMMARY = `${TERMINAL.checks.length} checks passed · 0 fa
 export const HERO = {
   /** Paraphrases the CV summary in Abdel's own voice. */
   intro:
-    "I work across test automation, CI/CD and AWS cloud infrastructure on a production multi-tenant SaaS. I’m strongest where the build system meets reliability: making Playwright and Vitest suites fast and trustworthy, keeping GitHub Actions pipelines green, and tracing production failures from root cause to a shipped fix.",
+    "I build and run AWS infrastructure and CI/CD for a multi-tenant B2B SaaS. I designed a serverless test platform on ECS Fargate, SQS and Lambda, fully in Terraform with OIDC, that tests every PR and runs the full ~52k-test suite on every staging push. I also own the production alerting pipeline and led a company-wide security hardening initiative.",
 } as const;
 
 export const ABOUT = {
   focus: [
-    { label: "CI/CD pipelines that stay green", accent: "red" },
-    { label: "Test tooling & coverage insight", accent: "yellow" },
-    { label: "E2E automation & flaky-test triage", accent: "orange" },
-    { label: "Cloud infrastructure & IaC", accent: "cyan" },
+    { label: "AWS platforms, fully in Terraform", accent: "cyan" },
+    { label: "CI/CD that stays fast and green", accent: "red" },
+    { label: "Alerting & observability", accent: "yellow" },
+    { label: "Security hardening & least privilege", accent: "orange" },
   ] satisfies { label: string; accent: Accent }[],
   education: {
     degree: "B.S. Computer Systems Engineering",
     school: "Universidad Autónoma de Ciudad Juárez",
-    expected: "Expected 2027",
-    note: "Algorithms & data structures instructor · competitive programming club · ICPC contestant",
+    expected: "Expected Jun 2027",
+    note: "Taught data structures & algorithms to the university algorithm club (instructor & representative) · ICPC contestant (Codeforces, AtCoder)",
   },
 } as const;
 
@@ -148,49 +147,42 @@ export type Job = {
 
 export const EXPERIENCE: Job[] = [
   {
-    role: "Software Engineer, Test & CI Infrastructure",
+    role: "SDET",
     company: "FundMiner",
-    period: "Aug 2025 — Present",
+    period: "Aug 2025 → Present",
     location: "Remote",
     accent: "yellow",
     current: true,
     stats: [
-      { value: "109", label: "pull requests merged in six months" },
-      {
-        value: "majority",
-        label: "of company-wide test & CI breakage fixes, by commit volume",
-      },
+      { value: "46% → 13%", label: "release-gate unit failures after the Fargate test platform" },
+      { value: "~160", label: "security tickets led across 7 engineers" },
     ],
     points: [
-      "Designed and shipped an internal test-reporting and coverage dashboard from scratch — now used daily across the whole engineering org — with S3-backed run storage, per-layer coverage tracking, regression trend charts, Playwright failure-video playback, and a flaky/failing-test triage panel.",
-      "Rebuilt the organization’s GitHub Actions CI: standardized reusable workflows, coverage-baseline enforcement, automated PR labeling and stale-PR detection, and a single triage surface stitching together GitHub, Linear and Microsoft Teams.",
-      "Migrated the test framework from Jest to Vitest and Playwright, added video-recorded end-to-end failure capture, and stabilized dozens of previously flaky specs.",
-      "Containerized the full test suite in Docker — Vitest unit tests and Playwright E2E — so an identical run works on any developer machine and in CI, and shipped a pre-push hook with changed-file test selection. Adopted team-wide.",
-      "Built the GitHub→Teams CI notification pipeline end to end (signature-verified AWS Lambda, PR-lifecycle and on-call triggers) and moved a second production Lambda into Terraform-managed infrastructure.",
-      "Resolved parallel-worker race conditions in a production job-queue system (PostgreSQL row-locking contention, slot-limit invariants) and instrumented isolated worker threads with Sentry so job failures stopped being silently dropped.",
-      "Diagnosed and fixed data-correctness bugs in a Sentry performance dashboard — an 8h/24h window-boundary bug and broken hourly ingestion, restored via a new Lambda — and ran a full XSS audit that closed multiple URL-validation bypasses.",
+      "AWS platform (Testing Lab): designed and built a serverless system that runs each PR's tests on ECS Fargate instead of GitHub runners. SQS with a dead-letter queue, Lambda producer/worker/watchdog, Postgres and LocalStack sidecars with health-checked startup, least-privilege IAM, OIDC dispatch with no long-lived keys, Secrets Manager and CloudWatch alarms to Teams, all in Terraform. Dependencies cached in the ECR image for faster startup, logs kept 365 days for SOC 2.",
+      "CI/CD & releases: cut lint/type-check GitHub Actions minutes 44% per commit, sharded the release test suite, and built dependency-graph test selection so PRs run only the tests a change can reach. Added staging and production deploy-failure alerts and a one-click staging database refresh from production via SSM.",
+      "Monitoring & alerting: built and own three Terraform-managed production Lambdas that route Sentry and GitHub events to Teams, including a release QA digest with revert detection, plus Sentry reporting for failed background jobs and a Sentry performance dashboard.",
+      "Security (initiative lead): after industry breaches, audited the platform and its services, proposed the remediation plan and led the project, ~160 tickets across 7 engineers with ~70 written by me. Personally shipped ~40 fixes (tenant isolation, deny-by-default API auth, privilege escalation, secrets required at startup) and hardened the CI supply chain with least-privilege permissions and SHA-pinned actions.",
+      "Test automation: piloted an AI QA agent (Claude + Playwright via MCP) that triages staging deploys against ticket acceptance criteria inside a locked-down sandbox, cutting median time to first QA triage from ~25 h to ~12 h. Raised unit coverage across 14 areas from 51% to 72% and added ~60 PRs of regression tests.",
     ],
   },
   {
     role: "AI Engineer",
     company: "Inode Technology",
-    period: "Jul 2025 — Aug 2025",
+    period: "Jul 2025 → Aug 2025",
     location: "Ciudad Juárez, MX",
     accent: "red",
     points: [
-      "Built machine-learning-based automation tools in Python for structured content and code generation.",
-      "Automated internal development workflows with n8n, and developed a client-facing mobile application in React Native with a Node.js backend.",
+      "Built ML-based automation tools in Python for content and code generation, automated dev workflows with n8n, and shipped a client-facing React Native + Node.js mobile app.",
     ],
   },
   {
-    role: "Software Developer",
+    role: "Software Programmer",
     company: "Presidencia Municipal",
-    period: "Mar 2025 — Jul 2025",
+    period: "Mar 2025 → Jul 2025",
     location: "Ciudad Juárez, MX",
     accent: "orange",
     points: [
-      "Built Python automation for customized PDF generation, cutting manual effort by 90%, and integrated REST APIs to automate database operations.",
-      "Built a real-time usage dashboard in React tracking active users per government department.",
+      "Built PDF-generation automation (90% less manual effort), REST API integrations automating database operations, and a real-time ReactJS usage dashboard per government department.",
     ],
   },
 ];
@@ -203,76 +195,58 @@ export type SkillGroup = { title: string; accent: Accent; items: string[] };
 
 export const SKILLS: SkillGroup[] = [
   {
-    title: "CI/CD & Automation",
+    title: "Cloud & IaC",
+    accent: "cyan",
+    items: [
+      "AWS ECS / Fargate",
+      "Lambda",
+      "SQS",
+      "S3",
+      "ECR",
+      "IAM",
+      "Secrets Manager",
+      "CloudWatch",
+      "SSM",
+      "Terraform",
+      "Docker",
+      "Linux",
+    ],
+  },
+  {
+    title: "CI/CD",
     accent: "yellow",
     items: [
       "GitHub Actions",
-      "CI/CD pipeline design",
-      "Build automation",
-      "Docker",
-      "Containerization",
-      "Pre-push hooks",
-      "Smart test selection",
-      "Coverage-baseline gating",
-      "n8n workflow automation",
-      "Git",
+      "OIDC",
+      "Sharding",
+      "Caching",
+      "Test selection",
+      "Deploy alerts",
+      "Pinned actions",
+      "Least-privilege permissions",
     ],
   },
   {
-    title: "Testing & QA",
-    accent: "red",
-    items: [
-      "Playwright",
-      "Vitest",
-      "Jest",
-      "End-to-end testing",
-      "Unit testing",
-      "Integration testing",
-      "Regression testing",
-      "Cross-browser testing",
-      "Flaky-test stabilization",
-      "Coverage reporting",
-      "Video failure capture",
-    ],
-  },
-  {
-    title: "Cloud & Infrastructure",
-    accent: "cyan",
-    items: [
-      "AWS Lambda",
-      "AWS S3",
-      "Terraform",
-      "Infrastructure as code",
-      "Serverless",
-      "Linux",
-      "Bash",
-      "Multi-tenant SaaS",
-    ],
-  },
-  {
-    title: "Reliability & Security",
+    title: "Observability & Security",
     accent: "orange",
     items: [
       "Sentry",
-      "Concurrency debugging",
-      "PostgreSQL row-locking",
-      "XSS auditing",
-      "URL hardening",
+      "CloudWatch alarms",
+      "Alerting pipelines",
+      "Multi-tenant authorization",
+      "Secrets management",
+      "SOC 2 log retention",
     ],
+  },
+  {
+    title: "Testing",
+    accent: "red",
+    items: ["Playwright", "Vitest", "Regression testing", "Coverage", "AI QA agents (MCP)"],
   },
   {
     title: "Application Stack",
     accent: "green",
-    items: [
-      "Next.js",
-      "React",
-      "React Native",
-      "Node.js",
-      "tRPC",
-      "Prisma",
-      "PostgreSQL",
-      "REST APIs",
-    ],
+    items: ["Node.js", "Next.js", "PostgreSQL", "Prisma", "React", "React Native"],
   },
 ];
 
@@ -317,7 +291,7 @@ export const PROJECTS: readonly Project[] = [
     featured: true,
     status: "in progress · no public release yet",
     blurb:
-      "A static-analysis CLI for test suites. It reads Playwright and Vitest specs without running them, detects test smells against published detection rules, and reports test-quality metrics — so a suite can be reviewed the way production code is.",
+      "A static-analysis CLI for test suites. It reads Playwright and Vitest specs without running them, detects test smells against published detection rules, and reports test-quality metrics, so a suite can be reviewed the way production code is.",
     stack: ["TypeScript", "ts-morph", "Static analysis", "CLI"],
     accent: "yellow",
   },
@@ -325,7 +299,7 @@ export const PROJECTS: readonly Project[] = [
     name: "RentMint",
     kind: "Side project",
     blurb:
-      "A rental management platform where renters and property managers sign in to handle their rental activity — accounts, listings, and payments — from one dashboard.",
+      "A rental management platform where renters and property managers sign in to handle their rental activity (accounts, listings and payments) from one dashboard.",
     stack: ["Next.js", "TypeScript", "React", "Vercel"],
     accent: "cyan",
     links: [
